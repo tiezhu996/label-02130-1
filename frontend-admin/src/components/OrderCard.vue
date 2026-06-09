@@ -1,5 +1,7 @@
 <script setup>
+import { computed } from 'vue'
 import { useRouter } from 'vue-router'
+import { getOrderStatusConfig } from '@/constants/orderStatus'
 
 const props = defineProps({
   order: {
@@ -9,6 +11,8 @@ const props = defineProps({
 })
 
 const router = useRouter()
+
+const statusConfig = computed(() => getOrderStatusConfig(props.order.status))
 
 function viewDetail() {
   router.push(`/todos/${props.order.id}`)
@@ -29,8 +33,8 @@ function viewDetail() {
         <span class="order-id">订单号: {{ order.id }}</span>
         <time class="order-time" :datetime="order.createTime">{{ order.createTime }}</time>
       </div>
-      <span class="order-status" :class="`status-${order.status}`">
-        {{ order.statusText }}
+      <span class="order-status-badge" :style="{ color: statusConfig.color, backgroundColor: statusConfig.backgroundColor }">
+        {{ statusConfig.label }}
       </span>
     </header>
 
@@ -110,21 +114,13 @@ function viewDetail() {
   color: var(--text-muted);
 }
 
-.order-status {
+.order-status-badge {
+  display: inline-block;
   padding: 4px 12px;
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   border-radius: 20px;
-}
-
-.status-completed {
-  background: rgba(16, 185, 129, 0.1);
-  color: var(--color-success);
-}
-
-.status-pending {
-  background: rgba(245, 158, 11, 0.1);
-  color: var(--color-warning);
+  line-height: 1.4;
 }
 
 .order-body {
