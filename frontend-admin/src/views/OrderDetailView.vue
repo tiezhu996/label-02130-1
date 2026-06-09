@@ -3,6 +3,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useOrderStore } from '@/stores/order'
 import { useToast } from '@/composables/useToast'
+import { getOrderStatusConfig } from '@/constants/orderStatus'
 
 const route = useRoute()
 const router = useRouter()
@@ -11,6 +12,18 @@ const toast = useToast()
 
 const order = computed(() => orderStore.getOrderById(route.params.id))
 const copiedKey = ref(null)
+
+const statusDisplay = computed(() => {
+  if (!order.value) return { text: '', style: {} }
+  const config = getOrderStatusConfig(order.value.status)
+  return {
+    text: config.text,
+    style: {
+      color: config.color,
+      background: config.background
+    }
+  }
+})
 
 onMounted(() => {
   if (!order.value) {
@@ -62,8 +75,8 @@ async function copyAllKeys() {
     <section class="detail-card order-info-card">
       <header class="card-header">
         <h2 class="card-title">订单信息</h2>
-        <span class="order-status" :class="`status-${order.status}`">
-          {{ order.statusText }}
+        <span class="order-status" :style="statusDisplay.style">
+          {{ statusDisplay.text }}
         </span>
       </header>
       <dl class="info-grid">
@@ -212,11 +225,6 @@ async function copyAllKeys() {
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   border-radius: 20px;
-}
-
-.status-completed {
-  background: rgba(16, 185, 129, 0.1);
-  color: var(--color-success);
 }
 
 /* Order Info Grid */
