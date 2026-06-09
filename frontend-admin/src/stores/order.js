@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
+import { ORDER_STATUS } from '@/constants/orderStatus'
 
 export const useOrderStore = defineStore('order', () => {
   // 订单列表
@@ -28,8 +29,7 @@ export const useOrderStore = defineStore('order', () => {
       quantity,
       totalPrice: product.price * quantity,
       cardKeys,
-      status: 'completed',
-      statusText: '已完成',
+      status: ORDER_STATUS.COMPLETED,
       createTime: new Date().toLocaleString('zh-CN'),
       timestamp: Date.now()
     }
