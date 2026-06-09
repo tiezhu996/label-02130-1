@@ -1,5 +1,6 @@
 <script setup>
 import { useRouter } from 'vue-router'
+import OrderStatusBadge from './OrderStatusBadge.vue'
 
 const props = defineProps({
   order: {
@@ -29,9 +30,7 @@ function viewDetail() {
         <span class="order-id">订单号: {{ order.id }}</span>
         <time class="order-time" :datetime="order.createTime">{{ order.createTime }}</time>
       </div>
-      <span class="order-status" :class="`status-${order.status}`">
-        {{ order.statusText }}
-      </span>
+      <OrderStatusBadge :status="order.status" />
     </header>
 
     <div class="order-body">
@@ -108,23 +107,6 @@ function viewDetail() {
 .order-time {
   font-size: var(--font-size-xs);
   color: var(--text-muted);
-}
-
-.order-status {
-  padding: 4px 12px;
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  border-radius: 20px;
-}
-
-.status-completed {
-  background: rgba(16, 185, 129, 0.1);
-  color: var(--color-success);
-}
-
-.status-pending {
-  background: rgba(245, 158, 11, 0.1);
-  color: var(--color-warning);
 }
 
 .order-body {

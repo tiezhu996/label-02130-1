@@ -3,6 +3,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useOrderStore } from '@/stores/order'
 import { useToast } from '@/composables/useToast'
+import OrderStatusBadge from '@/components/OrderStatusBadge.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -62,9 +63,7 @@ async function copyAllKeys() {
     <section class="detail-card order-info-card">
       <header class="card-header">
         <h2 class="card-title">订单信息</h2>
-        <span class="order-status" :class="`status-${order.status}`">
-          {{ order.statusText }}
-        </span>
+        <OrderStatusBadge :status="order.status" />
       </header>
       <dl class="info-grid">
         <div class="info-item">
@@ -205,18 +204,6 @@ async function copyAllKeys() {
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
   color: var(--text-heading);
-}
-
-.order-status {
-  padding: 4px 12px;
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  border-radius: 20px;
-}
-
-.status-completed {
-  background: rgba(16, 185, 129, 0.1);
-  color: var(--color-success);
 }
 
 /* Order Info Grid */
